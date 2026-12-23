@@ -3,12 +3,18 @@
 import { useState } from "react";
 import { CheckCircle2, AlertCircle, Loader2, Send } from "lucide-react";
 
-export default function ContactForm() {
+interface ContactFormProps {
+  initialProduct?: string;
+}
+
+export default function ContactForm({ initialProduct }: ContactFormProps) {
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
     email: "",
-    message: "",
+    message: initialProduct
+      ? `Hello, I would like to request a quote for ${initialProduct}.`
+      : "",
     honeypot: "", // hidden spam trap
   });
 

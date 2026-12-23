@@ -1,6 +1,7 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
+import ProductCategories from "@/components/ProductCategories";
 import Stats from "@/components/Stats";
 import ImageGrid from "@/components/ImageGrid";
 import Faq from "@/components/Faq";
@@ -13,6 +14,7 @@ export default function Home() {
       <Header />
       <Hero />
       <Services />
+      <ProductCategories />
       <Stats />
       <ImageGrid />
       <Faq />

@@ -6,12 +6,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
+import { PRODUCT_CATEGORIES } from "@/lib/products";
 
 export default function Header() {
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMobileAboutOpen, setIsMobileAboutOpen] = useState(false);
   const [isMobileServicesOpen, setIsMobileServicesOpen] = useState(false);
+  const [isMobileProductsOpen, setIsMobileProductsOpen] = useState(false);
 
   return (
     <header className="w-full flex flex-col relative z-50">
@@ -46,31 +48,31 @@ export default function Header() {
       </div>
 
       {/* MAIN NAVBAR */}
-      <div className="relative w-full h-[85px] bg-brand-accent text-white flex justify-between items-center pl-4 pr-4 lg:pl-10 lg:pr-10 shadow-lg">
+      <div className="relative w-full h-[85px] bg-brand-accent text-white flex justify-between items-center pl-4 pr-4 lg:pl-8 lg:pr-8 xl:pl-10 xl:pr-10 shadow-lg">
 
         {/* Left Side: Logo & Slash */}
-        <div className="flex items-center h-full">
-          <Link href="/" className="flex items-center mr-2 sm:mr-8 cursor-pointer group">
+        <div className="flex items-center h-full shrink-0">
+          <Link href="/" className="flex items-center mr-2 sm:mr-8 lg:mr-3 xl:mr-8 cursor-pointer group">
             <Image
               src="/images/Quicka3.svg"
               alt="Quicka Nig Ltd Logo"
               width={150}
               height={50}
-              className="w-[70px] sm:w-[100px] h-auto object-contain"
+              className="w-[70px] sm:w-[90px] xl:w-[100px] h-auto object-contain"
               priority
               unoptimized
             />
           </Link>
 
           {/* Slanted separator line for the Main Nav */}
-          <div className="hidden lg:block w-[5px] h-[65px] bg-brand-primary transform -skew-x-[25deg] mx-4 shadow-sm"></div>
+          <div className="hidden lg:block w-[5px] h-[65px] bg-brand-primary transform -skew-x-[25deg] lg:mx-3 xl:mx-4 shadow-sm"></div>
         </div>
 
         {/* Center: Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-10 text-[15px] font-semibold h-full flex-grow justify-center lg:pr-32 xl:pr-48">
-          <Link href="/" className={`transition-colors ${pathname === '/' ? 'text-brand-primary' : 'hover:text-brand-primary'}`}>Home</Link>
+        <nav className="hidden lg:flex items-center lg:gap-5 xl:gap-8 text-[14px] xl:text-[15px] font-semibold h-full flex-grow justify-center px-3">
+          <Link href="/" className={`whitespace-nowrap transition-colors ${pathname === '/' ? 'text-brand-primary' : 'hover:text-brand-primary'}`}>Home</Link>
           <div className="relative group h-full flex items-center">
-            <Link href="#" className={`transition-colors flex items-center gap-1.5 cursor-pointer ${pathname.includes('/company-overview') ? 'text-brand-primary' : 'hover:text-brand-primary'}`}>
+            <Link href="#" className={`whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer ${pathname.includes('/company-overview') ? 'text-brand-primary' : 'hover:text-brand-primary'}`}>
               About Us <span className="text-brand-primary font-black text-lg leading-none">+</span>
             </Link>
 
@@ -91,7 +93,7 @@ export default function Header() {
             </div>
           </div>
           <div className="relative group h-full flex items-center">
-            <Link href="#" className={`transition-colors flex items-center gap-1.5 cursor-pointer ${pathname.includes('/services') ? 'text-brand-primary' : 'hover:text-brand-primary'}`}>
+            <Link href="#" className={`whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer ${pathname.includes('/services') ? 'text-brand-primary' : 'hover:text-brand-primary'}`}>
               Services <span className="text-brand-primary font-black text-lg leading-none">+</span>
             </Link>
 
@@ -120,12 +122,35 @@ export default function Header() {
               </Link>
             </div>
           </div>
-          <Link href="/contact" className={`transition-colors ${pathname === '/contact' ? 'text-brand-primary' : 'hover:text-brand-primary'}`}>Contact Us</Link>
+          <div className="relative group h-full flex items-center">
+            <Link href="/products" className={`whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer ${pathname.startsWith('/products') ? 'text-brand-primary' : 'hover:text-brand-primary'}`}>
+              Products <span className="text-brand-primary font-black text-lg leading-none">+</span>
+            </Link>
+
+            {/* Dropdown Menu */}
+            <div className="absolute top-full left-0 w-[330px] bg-white text-brand-accent shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 flex flex-col">
+              <Link href="/products" className="px-6 py-3.5 text-[14px] font-extrabold text-brand-primary border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                All Product Categories
+              </Link>
+              {PRODUCT_CATEGORIES.map((category, idx) => (
+                <Link
+                  key={category.slug}
+                  href={`/products/${category.slug}`}
+                  className={`px-6 py-3.5 text-[14px] font-bold hover:text-brand-primary hover:bg-gray-50 transition-colors ${
+                    idx < PRODUCT_CATEGORIES.length - 1 ? "border-b border-gray-100" : ""
+                  }`}
+                >
+                  {category.name}
+                </Link>
+              ))}
+            </div>
+          </div>
+          <Link href="/contact" className={`whitespace-nowrap transition-colors ${pathname === '/contact' ? 'text-brand-primary' : 'hover:text-brand-primary'}`}>Contact Us</Link>
         </nav>
 
         {/* Right: Button & Mobile Menu */}
-        <div className="flex items-center relative z-10 h-full lg:mr-[240px] xl:mr-[280px]">
-          <Link href="/contact" className="hidden lg:flex border-white text-white hover:bg-white hover:text-brand-accent bg-transparent rounded-[30px] px-8 py-5 font-bold border-2 transition-all items-center justify-center whitespace-nowrap">
+        <div className="flex items-center relative z-10 h-full shrink-0 lg:mr-[235px] xl:mr-[255px]">
+          <Link href="/contact" className="hidden lg:flex border-white text-white hover:bg-white hover:text-brand-accent bg-transparent rounded-[30px] px-5 xl:px-7 py-3.5 xl:py-4 text-sm xl:text-[15px] font-bold border-2 transition-all items-center justify-center whitespace-nowrap">
             Get Free Quote
           </Link>
 
@@ -201,6 +226,31 @@ export default function Header() {
                   <Link href="/services/terminal-management" className="hover:text-brand-primary transition-colors" onClick={() => setIsMobileMenuOpen(false)}>Terminal Management</Link>
                   <Link href="/services/packaging" className="hover:text-brand-primary transition-colors" onClick={() => setIsMobileMenuOpen(false)}>Packaging</Link>
                   <Link href="/services/warehousing" className="hover:text-brand-primary transition-colors" onClick={() => setIsMobileMenuOpen(false)}>Warehousing & Storage</Link>
+                </div>
+              )}
+            </div>
+
+            <div className="flex flex-col border-b border-white/10 pb-4">
+              <button
+                onClick={() => setIsMobileProductsOpen(!isMobileProductsOpen)}
+                className="flex items-center justify-between text-brand-primary w-full text-left font-bold"
+              >
+                <span>Products</span>
+                <ChevronDown className={`w-5 h-5 transition-transform ${isMobileProductsOpen ? 'rotate-180' : ''}`} />
+              </button>
+              {isMobileProductsOpen && (
+                <div className="flex flex-col gap-3 pl-4 text-[17px] font-semibold text-gray-300 mt-4">
+                  <Link href="/products" className="text-brand-primary hover:text-white transition-colors" onClick={() => setIsMobileMenuOpen(false)}>All Product Categories</Link>
+                  {PRODUCT_CATEGORIES.map((category) => (
+                    <Link
+                      key={category.slug}
+                      href={`/products/${category.slug}`}
+                      className="hover:text-brand-primary transition-colors"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                    >
+                      {category.name}
+                    </Link>
+                  ))}
                 </div>
               )}
             </div>

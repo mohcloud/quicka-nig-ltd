@@ -4,7 +4,15 @@ import Cta from "@/components/Cta";
 import ContactForm from "@/components/ContactForm";
 import { MapPin, Phone, Mail } from "lucide-react";
 
-export default function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ product?: string | string[] }>;
+}) {
+  const params = await searchParams;
+  const initialProduct =
+    typeof params.product === "string" ? params.product : undefined;
+
   return (
     <main className="min-h-screen bg-brand-light font-sans flex flex-col">
       <Header />
@@ -74,7 +82,7 @@ export default function ContactPage() {
         </div>
 
         {/* Right Column: Contact Form */}
-        <ContactForm />
+        <ContactForm initialProduct={initialProduct} />
 
       </div>
       

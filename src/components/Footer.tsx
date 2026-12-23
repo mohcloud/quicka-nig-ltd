@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { MapPin, Phone } from "lucide-react";
 import Image from "next/image";
+import { PRODUCT_CATEGORIES } from "@/lib/products";
 
 export default function Footer() {
   return (
@@ -8,7 +9,7 @@ export default function Footer() {
       {/* Background graphic */}
       <div className="absolute right-0 bottom-0 w-[800px] h-[800px] bg-brand-primary/20 rounded-full blur-3xl -z-10 translate-x-1/2 translate-y-1/2"></div>
 
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-16">
 
         {/* Brand Col */}
         <div className="flex flex-col gap-6">
@@ -30,13 +31,30 @@ export default function Footer() {
         <div>
           <h3 className="text-lg font-bold mb-6 border-b border-gray-700 pb-2 inline-block">Our Services</h3>
           <ul className="flex flex-col gap-3 text-gray-400 text-sm">
-            <li><Link href="#" className="hover:text-brand-primary transition-colors">Ocean Freight</Link></li>
-            <li><Link href="#" className="hover:text-brand-primary transition-colors">Custom Brokerage</Link></li>
-            <li><Link href="#" className="hover:text-brand-primary transition-colors">Road Haulage &amp; Logistics</Link></li>
-            <li><Link href="#" className="hover:text-brand-primary transition-colors">Project Forwarding and Consulting</Link></li>
-            <li><Link href="#" className="hover:text-brand-primary transition-colors">Terminal Management</Link></li>
-            <li><Link href="#" className="hover:text-brand-primary transition-colors">Packaging</Link></li>
-            <li><Link href="#" className="hover:text-brand-primary transition-colors">Warehousing &amp; Storage</Link></li>
+            <li><Link href="/services/bonded-terminal" className="hover:text-brand-primary transition-colors">Bonded Terminal</Link></li>
+            <li><Link href="/services/customs-brokerage" className="hover:text-brand-primary transition-colors">Customs Brokerage</Link></li>
+            <li><Link href="/services/road-haulage" className="hover:text-brand-primary transition-colors">Road Haulage &amp; Logistics</Link></li>
+            <li><Link href="/services/freight-forwarding" className="hover:text-brand-primary transition-colors">Freight Forwarding</Link></li>
+            <li><Link href="/services/terminal-management" className="hover:text-brand-primary transition-colors">Terminal Management</Link></li>
+            <li><Link href="/services/packaging" className="hover:text-brand-primary transition-colors">Packaging</Link></li>
+            <li><Link href="/services/warehousing" className="hover:text-brand-primary transition-colors">Warehousing &amp; Storage</Link></li>
+          </ul>
+        </div>
+
+        {/* Product Categories Links */}
+        <div>
+          <h3 className="text-lg font-bold mb-6 border-b border-gray-700 pb-2 inline-block">Product Categories</h3>
+          <ul className="flex flex-col gap-3 text-gray-400 text-sm">
+            {PRODUCT_CATEGORIES.map((category) => (
+              <li key={category.slug}>
+                <Link
+                  href={`/products/${category.slug}`}
+                  className="hover:text-brand-primary transition-colors"
+                >
+                  {category.name}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
 
