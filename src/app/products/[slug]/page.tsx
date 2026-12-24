@@ -129,17 +129,26 @@ export default async function ProductCategoryPage({
               <h3 className="text-xl font-bold text-brand-accent mb-5 animate-fade-up animate-delay-500">
                 {category.offeringsTitle}
               </h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {category.keyOfferings.map((item, idx) => (
                   <div
                     key={item.title}
                     style={{ animationDelay: `${500 + idx * 120}ms` }}
-                    className="p-5 rounded-lg bg-[#F8F9FA] border border-gray-100 animate-fade-up"
+                    className="group rounded-xl overflow-hidden bg-white border border-gray-200/80 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col animate-fade-up"
                   >
-                    <div className="flex items-start gap-3">
+                    <div className="relative w-full h-44 overflow-hidden bg-gray-100">
+                      <Image
+                        src={item.image}
+                        alt={item.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+                    <div className="p-5 flex items-start gap-3 flex-grow">
                       <CheckCircle2 className="w-5 h-5 text-brand-primary shrink-0 mt-0.5" />
                       <div>
-                        <h4 className="font-bold text-brand-accent mb-1.5 text-[15px]">
+                        <h4 className="font-bold text-brand-accent group-hover:text-brand-primary transition-colors mb-1.5 text-[15px]">
                           {item.title}
                         </h4>
                         <p className="text-sm text-gray-600 leading-relaxed">

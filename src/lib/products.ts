@@ -9,6 +9,7 @@ export interface ProductCategory {
   keyOfferings: {
     title: string;
     description: string;
+    image: string;
   }[];
   image: string;
   iconName:
@@ -38,21 +39,25 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
         title: "Head, Eye & Hearing Protection",
         description:
           "Industrial hard hats, impact-resistant safety goggles, face shields, and high-attenuation ear muffs and earplugs.",
+        image: "/images/offerings/head-eye-hearing.jpg",
       },
       {
         title: "Protective Workwear & Footwear",
         description:
           "Flame-resistant coveralls, high-visibility reflective vests, chemical-resistant aprons, and steel-toe safety boots.",
+        image: "/images/offerings/workwear-footwear.jpg",
       },
       {
         title: "Respiratory & Fall Protection",
         description:
           "Particulate respirators, gas detection gear, full-body safety harnesses, lanyards, and confined-space rescue kits.",
+        image: "/images/offerings/respiratory-fall.jpg",
       },
       {
         title: "Fire Safety & Emergency Response",
         description:
           "Fire extinguishers, emergency eyewash stations, spill containment kits, safety signage, and first-aid cabinets.",
+        image: "/images/offerings/fire-safety.jpg",
       },
     ],
     image: "/images/safety-equip.jpg",
@@ -75,21 +80,25 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
         title: "Diagnostic & Monitoring Equipment",
         description:
           "Patient monitors, digital blood pressure systems, pulse oximeters, ECG machines, stethoscopes, and laboratory analyzers.",
+        image: "/images/offerings/diagnostic-monitoring.jpg",
       },
       {
         title: "Clinical & Surgical Consumables",
         description:
           "Sterile surgical gloves, syringes, IV infusion sets, wound dressings, gauze, sutures, and sterilization pouches.",
+        image: "/images/offerings/clinical-consumables.jpg",
       },
       {
         title: "Hospital Furniture & Mobility",
         description:
           "Hospital beds, examination couches, wheelchairs, stretchers, instrument trolleys, and bedside cabinets.",
+        image: "/images/offerings/hospital-furniture.jpg",
       },
       {
         title: "Emergency & Occupational Health Kits",
         description:
           "Trauma kits, automated external defibrillators (AEDs), oxygen cylinders, and industrial clinic replenishment packs.",
+        image: "/images/offerings/emergency-health-kits.jpg",
       },
     ],
     image: "/images/medical.jpg",
@@ -112,21 +121,25 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
         title: "Paper Products & Print Media",
         description:
           "A4 and A3 copier paper, notebooks, letterheads, envelopes, sticky notes, and thermal receipt rolls.",
+        image: "/images/offerings/paper-print-media.jpg",
       },
       {
         title: "Writing & Presentation Supplies",
         description:
           "Executive pens, markers, highlighters, whiteboards, flipcharts, and conference presentation accessories.",
+        image: "/images/offerings/writing-presentation.jpg",
       },
       {
         title: "Filing, Archiving & Desk Organization",
         description:
           "Lever-arch files, suspension folders, document trays, binders, laminating pouches, and archive storage boxes.",
+        image: "/images/offerings/filing-organization.jpg",
       },
       {
         title: "Office Consumables & Toners",
         description:
           "Genuine printer toners and ink cartridges, staplers, shredders, calculators, batteries, and breakroom supplies.",
+        image: "/images/offerings/office-consumables.jpg",
       },
     ],
     image: "/images/stationery.jpg",
@@ -149,21 +162,25 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
         title: "Engine & Drivetrain Components",
         description:
           "Pistons, cylinder heads, turbochargers, fuel injectors, clutches, gearboxes, axles, and differential assemblies.",
+        image: "/images/offerings/engine-drivetrain.jpg",
       },
       {
         title: "Hydraulic & Filtration Systems",
         description:
           "Hydraulic pumps, hoses, cylinders, air/oil/fuel filters, and cooling system radiators built for rugged operation.",
+        image: "/images/offerings/hydraulic-filtration.jpg",
       },
       {
         title: "Braking, Suspension & Undercarriage",
         description:
           "Heavy-duty brake pads, air brake valves, leaf springs, shock absorbers, wheel hubs, bearings, and tractor tracks.",
+        image: "/images/offerings/braking-suspension.jpg",
       },
       {
         title: "Electrical & Auxiliary Machinery",
         description:
           "Heavy-duty alternators, starter motors, batteries, lighting kits, PTO shafts, and earthmoving attachments.",
+        image: "/images/offerings/electrical-auxiliary.jpg",
       },
     ],
     image: "/images/spare-part.jpg",
@@ -186,21 +203,25 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
         title: "Heavy-Duty Engine Oils",
         description:
           "Synthetic and mineral diesel and petrol engine oils designed for commercial trucks, tractors, and heavy generators.",
+        image: "/images/offerings/heavy-duty-engine-oils.jpg",
       },
       {
         title: "Hydraulic & Transmission Fluids",
         description:
           "Anti-wear hydraulic oils (ISO VG 32/46/68), automatic transmission fluids (ATF), and heavy-duty gear oils.",
+        image: "/images/offerings/hydraulic-transmission-fluids.jpg",
       },
       {
         title: "Industrial & Marine Lubricants",
         description:
           "Compressor oils, turbine oils, transformer oils, metalworking fluids, and marine-grade cylinder lubricants.",
+        image: "/images/offerings/industrial-marine-lubricants.jpg",
       },
       {
         title: "Specialty Greases & Coolants",
         description:
           "High-temperature lithium complex greases, extreme-pressure (EP) greases, and long-life industrial engine coolants.",
+        image: "/images/offerings/greases-coolants.jpg",
       },
     ],
     image: "/images/lubricant-oil.jpg",
@@ -223,21 +244,25 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
         title: "Executive & Workstation Systems",
         description:
           "Executive desks, modular multi-user workstations, reception counters, and height-adjustable sit-stand desks.",
+        image: "/images/offerings/executive-workstations.jpg",
       },
       {
         title: "Ergonomic Seating & Boardrooms",
         description:
           "Mesh ergonomic task chairs, leather executive chairs, visitor seating, and custom-sized conference tables.",
+        image: "/images/offerings/ergonomic-seating-boardrooms.jpg",
       },
       {
         title: "Storage & Filing Cabinets",
         description:
           "Fire-resistant safes, steel and wooden filing cabinets, credenzas, bookshelves, and staff lockers.",
+        image: "/images/offerings/storage-filing-cabinets.jpg",
       },
       {
         title: "Residential & Lounge Furnishings",
         description:
           "Modern sofas, dining sets, bedroom suites, coffee tables, and hospitality lounge furniture built for durability.",
+        image: "/images/offerings/residential-lounge.jpg",
       },
     ],
     image: "/images/office.jpg",
